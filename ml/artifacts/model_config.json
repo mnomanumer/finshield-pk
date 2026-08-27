@@ -1,0 +1,65 @@
+{
+  "model_name": "FinShield XGBoost Fraud Detector",
+  "model_type": "XGBClassifier",
+  "model_file": "finshield_xgboost.json",
+  "target_column": "TX_FRAUD",
+  "feature_columns": [
+    "TX_AMOUNT",
+    "amount_log",
+    "transaction_hour",
+    "transaction_day_of_week",
+    "is_weekend",
+    "customer_tx_count",
+    "customer_avg_amount",
+    "amount_vs_customer_avg",
+    "terminal_tx_count",
+    "terminal_avg_amount",
+    "customer_avg_amount_missing",
+    "amount_vs_customer_avg_missing",
+    "terminal_avg_amount_missing"
+  ],
+  "thresholds": {
+    "low_medium": 0.7,
+    "medium_high": 0.85
+  },
+  "risk_levels": {
+    "LOW": {
+      "min_probability": 0.0,
+      "max_probability": 0.7,
+      "decision": "ALLOW"
+    },
+    "MEDIUM": {
+      "min_probability": 0.7,
+      "max_probability": 0.85,
+      "decision": "REVIEW"
+    },
+    "HIGH": {
+      "min_probability": 0.85,
+      "max_probability": 1.0,
+      "decision": "BLOCK"
+    }
+  },
+  "training": {
+    "train_rows": 1169723,
+    "validation_rows": 296559,
+    "test_rows": 287873,
+    "fraud_weight": 122.58404648705758,
+    "n_estimators": 1000,
+    "learning_rate": 0.05,
+    "max_depth": 6,
+    "min_child_weight": 5,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.1,
+    "reg_lambda": 1.0,
+    "random_state": 42
+  },
+  "validation_metrics": {
+    "pr_auc": 0.32121506954372514,
+    "roc_auc": 0.680912557529719
+  },
+  "test_metrics": {
+    "pr_auc": 0.311587,
+    "roc_auc": 0.661791
+  }
+}
